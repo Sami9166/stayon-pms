@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: stayon-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: stayon_pms
+      MYSQL_USER: stayon
+      MYSQL_PASSWORD: stayon
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
