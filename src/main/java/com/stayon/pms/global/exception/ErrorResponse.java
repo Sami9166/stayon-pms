@@ -1,7 +1,6 @@
 package com.stayon.pms.global.exception;
 
 import lombok.Builder;
-import org.springframework.http.ResponseEntity;
 
 @Builder
 public record ErrorResponse(
