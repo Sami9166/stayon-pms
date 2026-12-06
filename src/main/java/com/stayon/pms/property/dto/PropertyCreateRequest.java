@@ -14,7 +14,7 @@ public record PropertyCreateRequest(
         @NotNull PropertyType propertyType,
         @NotNull @Min(0) Integer cleaningMinutes,
         @NotNull @Min(1) Integer holdMinutes,
-        @NotNull @DecimalMin("0.00") @DecimalMax("1.00") BigDecimal penaltyRate
+        @NotNull @Digits(integer=1, fraction=2) @DecimalMin("0.00") @DecimalMax("1.00") BigDecimal penaltyRate
 ) {
     public Property toProperty() {
         return Property.builder()

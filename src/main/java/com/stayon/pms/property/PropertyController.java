@@ -3,8 +3,10 @@ package com.stayon.pms.property;
 import com.stayon.pms.property.dto.PropertyCreateRequest;
 import com.stayon.pms.property.dto.PropertyCreateResponse;
 import com.stayon.pms.property.dto.PropertyResponse;
+import com.stayon.pms.property.dto.PropertyUpdateRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,4 +35,11 @@ public class PropertyController {
     public PropertyResponse getProperty(@PathVariable("id") Long id) {
         return propertyService.findById(id);
     }
+
+    @PatchMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)  // 성공 시 204로 반환
+    public void updateProperty(@PathVariable("id") Long id, @Valid @RequestBody PropertyUpdateRequest request){
+        propertyService.update(id, request);
+    }
+
 }

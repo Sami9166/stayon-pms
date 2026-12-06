@@ -6,9 +6,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class PropertyRepository {
@@ -54,6 +52,23 @@ public class PropertyRepository {
     // delete
     public int deleteById(Long id) {
         return jdbcClient.sql("DELETE FROM property WHERE id = :id")
+                .param("id", id)
+                .update();
+    }
+
+    // update
+    public int update(Long id, Property property){
+        return jdbcClient.sql("UPDATE property " +
+                "SET name = :name, address = :address, phone = :phone, description = :description, property_type = :propertyType, cleaning_minutes = :cleaningMinutes, hold_minutes = :holdMinutes, penalty_rate = :penaltyRate" +
+                " WHERE id = :id")
+                .param("name", property.name())
+                .param("address", property.address())
+                .param("phone", property.phone())
+                .param("description", property.description())
+                .param("propertyType", property.propertyType().name())
+                .param("cleaningMinutes", property.cleaningMinutes())
+                .param("holdMinutes", property.holdMinutes())
+                .param("penaltyRate", property.penaltyRate())
                 .param("id", id)
                 .update();
     }
