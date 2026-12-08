@@ -1,5 +1,7 @@
-package com.stayon.pms.property;
+package com.stayon.pms.domain.property.repository;
 
+import com.stayon.pms.domain.property.entity.Property;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -9,13 +11,9 @@ import org.springframework.stereotype.Repository;
 import java.util.*;
 
 @Repository
+@RequiredArgsConstructor
 public class PropertyRepository {
     private final JdbcClient jdbcClient;
-
-    @Autowired
-    public PropertyRepository(JdbcClient jdbcClient) {
-        this.jdbcClient = jdbcClient;
-    }
 
     // create
     public Long save(Property property) {
@@ -71,5 +69,12 @@ public class PropertyRepository {
                 .param("penaltyRate", property.penaltyRate())
                 .param("id", id)
                 .update();
+    }
+
+    public boolean existsById(Long id){
+        return jdbcClient.sql("SELECT EXISTS (SELECT 1 FROM property WHERE id = :id)")
+                .param("id", id)
+                .query(Boolean.class)
+                .single();
     }
 }

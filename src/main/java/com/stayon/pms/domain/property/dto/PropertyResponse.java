@@ -1,7 +1,7 @@
-package com.stayon.pms.property.dto;
+package com.stayon.pms.domain.property.dto;
 
-import com.stayon.pms.property.Property;
-import com.stayon.pms.property.PropertyType;
+import com.stayon.pms.domain.property.entity.Property;
+import com.stayon.pms.domain.property.type.PropertyType;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

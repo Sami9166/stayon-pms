@@ -1,6 +1,7 @@
 package com.stayon.pms.global.exception;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -39,9 +40,17 @@ public class GlobalExceptionHandler {
         return toResponse(ErrorCode.INVALID_INPUT);
     }
 
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    protected ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(DataIntegrityViolationException e){
+        log.warn("Data integrity violation", e);
+        return toResponse(ErrorCode.DATA_CONFLICT);
+    }
+
     @ExceptionHandler(Exception.class)
     protected ResponseEntity<ErrorResponse> handleException(Exception e){
         log.error("Unhandled exception", e);    // log로 어떤 Exception인지 보여줌.
         return toResponse(ErrorCode.INTERNAL_ERROR);
     }
+
+
 }

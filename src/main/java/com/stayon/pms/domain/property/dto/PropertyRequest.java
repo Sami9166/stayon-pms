@@ -1,12 +1,12 @@
-package com.stayon.pms.property.dto;
+package com.stayon.pms.domain.property.dto;
 
-import com.stayon.pms.property.Property;
-import com.stayon.pms.property.PropertyType;
+import com.stayon.pms.domain.property.entity.Property;
+import com.stayon.pms.domain.property.type.PropertyType;
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
-public record PropertyCreateRequest(
+public record PropertyRequest(
         @NotBlank @Size(max=255) String name,
         @NotBlank @Size(max=255)  String address,
         @Size(max=255) String phone,

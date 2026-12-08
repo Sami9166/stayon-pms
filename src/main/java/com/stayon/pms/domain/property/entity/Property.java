@@ -1,5 +1,6 @@
-package com.stayon.pms.property;
+package com.stayon.pms.domain.property.entity;
 
+import com.stayon.pms.domain.property.type.PropertyType;
 import lombok.Builder;
 
 import java.math.BigDecimal;

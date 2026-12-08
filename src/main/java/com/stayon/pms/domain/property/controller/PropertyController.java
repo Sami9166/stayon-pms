@@ -1,11 +1,11 @@
-package com.stayon.pms.property;
+package com.stayon.pms.domain.property.controller;
 
-import com.stayon.pms.property.dto.PropertyCreateRequest;
-import com.stayon.pms.property.dto.PropertyCreateResponse;
-import com.stayon.pms.property.dto.PropertyResponse;
-import com.stayon.pms.property.dto.PropertyUpdateRequest;
+import com.stayon.pms.domain.property.dto.PropertyRequest;
+import com.stayon.pms.domain.property.dto.PropertyResponse;
+import com.stayon.pms.domain.property.dto.PropertyUpdateRequest;
+import com.stayon.pms.domain.property.service.PropertyService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,17 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/properties")
+@RequiredArgsConstructor
 public class PropertyController {
     private final PropertyService propertyService;
 
-    @Autowired
-    public PropertyController(PropertyService propertyService) {
-        this.propertyService = propertyService;
-    }
-
     @PostMapping
-    public PropertyCreateResponse createProperty(@Valid @RequestBody PropertyCreateRequest property) {
-        return propertyService.create(property);
+    @ResponseStatus(HttpStatus.CREATED)
+    public PropertyResponse createProperty(@Valid @RequestBody PropertyRequest request) {
+        return propertyService.create(request);
     }
 
     @GetMapping
@@ -42,4 +39,9 @@ public class PropertyController {
         propertyService.update(id, request);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProperty(@PathVariable("id") Long id){
+        propertyService.deleteById(id);
+    }
 }
