@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Import;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
-class StayonApplicationTests {
+public class StayonApplicationTests {
 
     @Test
     void contextLoads() {
