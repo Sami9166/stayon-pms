@@ -1,6 +1,9 @@
 package com.stayon.pms.domain.roomtype;
 
 import com.stayon.pms.TestcontainersConfiguration;
+import com.stayon.pms.domain.product.service.ProductService;
+import com.stayon.pms.domain.product.dto.ProductRequest;
+import com.stayon.pms.domain.product.type.ProductType;
 import com.stayon.pms.domain.property.dto.PropertyRequest;
 import com.stayon.pms.domain.property.service.PropertyService;
 import com.stayon.pms.domain.property.type.PropertyType;
@@ -19,10 +22,12 @@ import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.time.LocalTime;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.InstanceOfAssertFactories.LONG;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
@@ -32,6 +37,8 @@ public class RoomTypeServiceTest {
     RoomTypeService roomTypeService;
     @Autowired
     PropertyService propertyService;
+    @Autowired
+    ProductService productService;
 
     private PropertyRequest propertyRequest;
     private RoomTypeRequest roomTypeRequest;
@@ -40,6 +47,7 @@ public class RoomTypeServiceTest {
 
     @BeforeEach
     public void setUp(){
+        // 모든 테스트 앞에서 매번 실행.
         propertyRequest =  new PropertyRequest("천호 이너스모텔", "서울시 강동구 ..", "010-0000-0000", null, PropertyType.MOTEL, 60, 30, new BigDecimal("0.10"));
         propertyId =  propertyService.create(propertyRequest).id();
 
@@ -102,6 +110,19 @@ public class RoomTypeServiceTest {
     }
 
     @Test
+    @DisplayName("수정 후 나머지 필드가 유지되는지 확인할 수 있습니다")
+    void updateRoomTypeTest(){
+        RoomTypeUpdateRequest updateRequest = new RoomTypeUpdateRequest();
+        updateRequest.setOverbookingRate(new BigDecimal("0.4"));
+
+        roomTypeService.update(roomTypeId, updateRequest);
+        RoomTypeResponse result = roomTypeService.findById(roomTypeId);
+
+        assertThat(result.overbookingRate()).isEqualByComparingTo(new BigDecimal("0.4"));
+        assertThat(result.name()).isEqualTo(roomTypeRequest.name());
+    }
+
+    @Test
     @DisplayName("수정 시 최대 수용인원이 기본 수용인원보다 작으면 오류를 발생시킵니다")
     void updateMaxLessThanBaseTest(){
         RoomTypeUpdateRequest updateRequest = new RoomTypeUpdateRequest();
@@ -139,5 +160,37 @@ public class RoomTypeServiceTest {
                 .isInstanceOf(CustomException.class)
                 .extracting("errorCode")
                 .isEqualTo(ErrorCode.PROPERTY_NOT_FOUND);
+    }
+
+    @Test
+    @DisplayName("상품이 있는 룸 타입 삭제시 에러를 발생시킵니다")
+    void deleteRoomTypeWithProduct_Test(){
+        ProductRequest productRequest = new ProductRequest("디럭스 숙박", ProductType.STAY, 50000, 70000,
+                LocalTime.of(15, 0), LocalTime.of(11, 0), null, null, null, true, false);
+        productService.create(roomTypeId, productRequest);
+
+        assertThatThrownBy(() -> roomTypeService.deleteById(roomTypeId))
+                .isInstanceOf(CustomException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.ROOM_TYPE_HAS_PRODUCT);
+    }
+
+    @Test
+    @DisplayName("없는 id를 삭제 시 오류를 발생시킵니다.")
+    void deleteWrongRoomTypeTest(){
+        assertThatThrownBy(() -> roomTypeService.deleteById(Long.MAX_VALUE))
+                .isInstanceOf(CustomException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.ROOM_TYPE_NOT_FOUND);
+    }
+
+    @Test
+    @DisplayName("삭제 후 조회 시 오류를 발생시킵니다")
+    void delteById_NotFound_Test(){
+        roomTypeService.deleteById(roomTypeId);
+        assertThatThrownBy(() -> roomTypeService.findById(roomTypeId))
+                .isInstanceOf(CustomException.class)
+                .extracting("errorCode")
+                .isEqualTo(ErrorCode.ROOM_TYPE_NOT_FOUND);
     }
 }

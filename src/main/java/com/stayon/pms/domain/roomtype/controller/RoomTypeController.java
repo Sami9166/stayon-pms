@@ -17,6 +17,7 @@ import java.util.List;
 public class RoomTypeController {
     private final RoomTypeService roomTypeService;
 
+
     @PostMapping("/properties/{propertyId}/room-types")
     @ResponseStatus(HttpStatus.CREATED)
     public RoomTypeResponse createRoomType(@PathVariable("propertyId") Long propertyId, @Valid @RequestBody RoomTypeRequest request){
@@ -24,18 +25,24 @@ public class RoomTypeController {
     }
 
     @GetMapping("/properties/{propertyId}/room-types")
-    public List<RoomTypeResponse> getRoomTypeByProperty(@PathVariable("propertyId") Long propertyId){
+    public List<RoomTypeResponse> getRoomTypes(@PathVariable("propertyId") Long propertyId){
         return roomTypeService.findByPropertyId(propertyId);
     }
 
     @GetMapping("/room-types/{id}")
-    public RoomTypeResponse findById(@PathVariable("id") Long id){
+    public RoomTypeResponse getRoomType(@PathVariable("id") Long id){
         return roomTypeService.findById(id);
     }
 
     @PatchMapping("/room-types/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void update(@PathVariable("id") Long id, @Valid @RequestBody RoomTypeUpdateRequest request){
+    public void updateRoomType(@PathVariable("id") Long id, @Valid @RequestBody RoomTypeUpdateRequest request){
         roomTypeService.update(id, request);
+    }
+
+    @DeleteMapping("/room-types/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteRoomType(@PathVariable("id") Long id){
+        roomTypeService.deleteById(id);
     }
 }

@@ -1,5 +1,6 @@
 package com.stayon.pms.domain.roomtype.service;
 
+import com.stayon.pms.domain.product.repository.ProductRepository;
 import com.stayon.pms.domain.property.repository.PropertyRepository;
 import com.stayon.pms.domain.roomtype.dto.RoomTypeRequest;
 import com.stayon.pms.domain.roomtype.dto.RoomTypeResponse;
@@ -9,7 +10,6 @@ import com.stayon.pms.domain.roomtype.repository.RoomTypeRepository;
 import com.stayon.pms.global.exception.CustomException;
 import com.stayon.pms.global.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +20,7 @@ import java.util.List;
 public class RoomTypeService {
     private final RoomTypeRepository roomTypeRepository;
     private final PropertyRepository propertyRepository;
+    private final ProductRepository productRepository;
 
     @Transactional
     public RoomTypeResponse create(Long propertyId, RoomTypeRequest request){
@@ -62,6 +63,17 @@ public class RoomTypeService {
         }
         int affectedRows = roomTypeRepository.update(id, updatedRoomType);
         if (affectedRows == 0){
+            throw new CustomException(ErrorCode.ROOM_TYPE_NOT_FOUND);
+        }
+    }
+
+    @Transactional
+    public void deleteById(Long id){
+        if (productRepository.existsByRoomTypeId(id)){
+            throw new CustomException(ErrorCode.ROOM_TYPE_HAS_PRODUCT);
+        }
+        int affectedRow = roomTypeRepository.deleteById(id);
+        if (affectedRow == 0){
             throw new CustomException(ErrorCode.ROOM_TYPE_NOT_FOUND);
         }
     }

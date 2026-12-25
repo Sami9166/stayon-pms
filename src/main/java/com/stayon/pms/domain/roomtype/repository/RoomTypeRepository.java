@@ -71,4 +71,11 @@ public class RoomTypeRepository {
                 .query(Boolean.class)
                 .single();
     }
+
+    public boolean existsById(Long id){
+        return jdbcClient.sql("SELECT EXISTS (SELECT 1 FROM room_type WHERE id = :id)")
+                .param("id", id)
+                .query(Boolean.class)
+                .single();
+    }
 }

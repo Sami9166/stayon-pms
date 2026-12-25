@@ -29,7 +29,7 @@ public class PropertyRepository {
                 .param("penalty_rate", property.penaltyRate())
                 .update(keyHolder);
         // ID를 BigInteger로 돌려줌 그래서 long 타입 변환이 필요함(getKeyAs는 타입 확인만 함)
-        Number key = Objects.requireNonNull(keyHolder.getKey(), "생성된 ID를 받지 못했습니다.");
+        Number key = Objects.requireNonNull(keyHolder.getKey(), "생성된 ID를 ");
         return key.longValue();
     }
 

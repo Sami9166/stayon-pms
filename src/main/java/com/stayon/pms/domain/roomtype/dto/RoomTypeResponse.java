@@ -4,6 +4,7 @@ import com.stayon.pms.domain.roomtype.entity.RoomType;
 import lombok.Builder;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Builder
 public record RoomTypeResponse(
@@ -13,7 +14,9 @@ public record RoomTypeResponse(
         int roomCount,
         int baseOccupancy,
         int maxOccupancy,
-        BigDecimal overbookingRate
+        BigDecimal overbookingRate,
+        LocalDateTime createdAt,
+        LocalDateTime updatedAt
 ) {
     public static RoomTypeResponse from(RoomType roomType){
         return RoomTypeResponse.builder()
@@ -24,6 +27,8 @@ public record RoomTypeResponse(
                 .baseOccupancy(roomType.baseOccupancy())
                 .maxOccupancy(roomType.maxOccupancy())
                 .overbookingRate(roomType.overbookingRate())
+                .createdAt(roomType.createdAt())
+                .updatedAt(roomType.updatedAt())
                 .build();
     }
 }
