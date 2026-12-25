@@ -2,7 +2,6 @@ package com.stayon.pms.domain.property.repository;
 
 import com.stayon.pms.domain.property.entity.Property;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
