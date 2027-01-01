@@ -1,5 +1,6 @@
 package com.stayon.pms.domain.roomtype.service;
 
+import com.stayon.pms.domain.inventory.service.SlotService;
 import com.stayon.pms.domain.product.repository.ProductRepository;
 import com.stayon.pms.domain.property.repository.PropertyRepository;
 import com.stayon.pms.domain.roomtype.dto.RoomTypeRequest;
@@ -13,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -21,6 +24,7 @@ public class RoomTypeService {
     private final RoomTypeRepository roomTypeRepository;
     private final PropertyRepository propertyRepository;
     private final ProductRepository productRepository;
+    private final SlotService slotService;
 
     @Transactional
     public RoomTypeResponse create(Long propertyId, RoomTypeRequest request){
@@ -32,6 +36,9 @@ public class RoomTypeService {
             throw new CustomException(ErrorCode.INVALID_OCCUPANCY);
         }
         Long id = roomTypeRepository.save(roomType);
+
+        LocalDateTime from = LocalDate.now().atStartOfDay();
+        slotService.create(id, from);
         return RoomTypeResponse.from(roomTypeRepository.findById(id).orElseThrow(() -> new CustomException(ErrorCode.ROOM_TYPE_NOT_FOUND)));
     }
 

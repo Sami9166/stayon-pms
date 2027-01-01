@@ -18,13 +18,13 @@ public class RoomTypeRepository {
 
     public Long save(RoomType roomType){
         KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcClient.sql("INSERT INTO room_type (property_id, name, room_count, base_occupancy, max_occupancy, overbooking_rate) VALUES (:property_id, :name, :room_count, :base_occupancy, :max_occupancy, :overbooking_rate)")
-                .param("property_id", roomType.propertyId())
+        jdbcClient.sql("INSERT INTO room_type (property_id, name, room_count, base_occupancy, max_occupancy, overbooking_rate) VALUES (:propertyId, :name, :roomCount, :baseOccupancy, :maxOccupancy, :overbookingRate)")
+                .param("propertyId", roomType.propertyId())
                 .param("name", roomType.name())
-                .param("room_count", roomType.roomCount())
-                .param("base_occupancy", roomType.baseOccupancy())
-                .param("max_occupancy", roomType.maxOccupancy())
-                .param("overbooking_rate", roomType.overbookingRate())
+                .param("roomCount", roomType.roomCount())
+                .param("baseOccupancy", roomType.baseOccupancy())
+                .param("maxOccupancy", roomType.maxOccupancy())
+                .param("overbookingRate", roomType.overbookingRate())
                 .update(keyHolder);
 
         Number key = Objects.requireNonNull(keyHolder.getKey(), "생성된 ID를 받지 못했습니다.");

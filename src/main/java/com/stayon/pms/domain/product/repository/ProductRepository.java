@@ -1,6 +1,7 @@
 package com.stayon.pms.domain.product.repository;
 
 
+import com.stayon.pms.domain.product.dto.ProductBookingInfo;
 import com.stayon.pms.domain.product.entity.Product;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -50,6 +51,18 @@ public class ProductRepository {
                     " WHERE id = :id")
                 .param("id", id)
                 .query(Product.class)
+                .optional();
+    }
+
+    public Optional<ProductBookingInfo> findBookingInfo(Long id){
+        return jdbcClient.sql("SELECT p.room_type_id, p.product_type, p.price_weekday, p.price_weekend, p.check_in_time, p.check_out_time, p.duration_minutes, p.open_time, p.close_time, p.on_sale, " +
+                "property.cleaning_minutes, property.hold_minutes, room.room_count, room.overbooking_rate, room.max_occupancy " +
+                "FROM product AS p " +
+                "JOIN room_type AS room ON p.room_type_id = room.id " +
+                "JOIN property ON room.property_id = property.id " +
+                "WHERE p.id = :id")
+                .param("id", id)
+                .query(ProductBookingInfo.class)
                 .optional();
     }
 

@@ -5,8 +5,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.stream.Collectors;
 
@@ -44,6 +46,18 @@ public class GlobalExceptionHandler {
     protected ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(DataIntegrityViolationException e){
         log.warn("Data integrity violation", e);
         return toResponse(ErrorCode.DATA_CONFLICT);
+    }
+
+    // spring이 문자열을 날짜로 못 바꿀 때 예외처리
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    protected ResponseEntity<ErrorResponse> handleArgumentTypeMismatchException(){
+        return toResponse(ErrorCode.INVALID_INPUT);
+    }
+
+    // spring이 from, to같은 request parameter를 못 찾을 때
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    protected ResponseEntity<ErrorResponse> handleMissingServletRequest(){
+        return toResponse(ErrorCode.INVALID_INPUT);
     }
 
     @ExceptionHandler(Exception.class)

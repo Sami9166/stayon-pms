@@ -3,7 +3,7 @@ spring:
     name: stayon-pms
 
   datasource:
-    url: jdbc:mysql://localhost:3306/stayon_pms
+    url: jdbc:mysql://localhost:3306/stayon_pms?rewriteBatchedStatements=true
     username: stayon
     password: stayon
 

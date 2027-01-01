@@ -18,6 +18,7 @@ public class TestcontainersConfiguration {
     @ServiceConnection
     // 컨테이너는 실행될 때마다 랜덤 포트로 뜸.그래서 boot가 읽어서 계정이랑 비번 넣어줌.
     MySQLContainer mySQLContainer() {
-        return new MySQLContainer("mysql:8.4");
+        return new MySQLContainer("mysql:8.4")
+                .withUrlParam("rewriteBatchedStatements", "true");  // application.yaml과 같은 설정
     }
 }
