@@ -5,6 +5,7 @@ import com.stayon.pms.domain.product.dto.ProductResponse;
 import com.stayon.pms.domain.product.dto.ProductUpdateRequest;
 import com.stayon.pms.domain.product.entity.Product;
 import com.stayon.pms.domain.product.repository.ProductRepository;
+import com.stayon.pms.domain.reservation.repository.ReservationRepository;
 import com.stayon.pms.domain.roomtype.repository.RoomTypeRepository;
 import com.stayon.pms.global.exception.CustomException;
 import com.stayon.pms.global.exception.ErrorCode;
@@ -19,6 +20,7 @@ import java.util.List;
 public class ProductService {
     private final RoomTypeRepository roomTypeRepository;
     private final ProductRepository productRepository;
+    private final ReservationRepository reservationRepository;
 
     @Transactional
     public ProductResponse create(Long roomTypeId, ProductRequest request){
@@ -72,4 +74,14 @@ public class ProductService {
         }
     }
 
+    @Transactional
+    public void delete(Long id){
+        if (reservationRepository.existsByProductId(id)){
+            throw new CustomException(ErrorCode.PRODUCT_HAS_RESERVATION);
+        }
+        int affectedRows = productRepository.deleteById(id);
+        if (affectedRows == 0){
+            throw new CustomException(ErrorCode.PRODUCT_NOT_FOUND);
+        }
+    }
 }

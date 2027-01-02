@@ -1,0 +1,1 @@
+CREATE INDEX idx_reservation_status_hold_expires_at ON reservation(status, hold_expires_at);

@@ -17,6 +17,7 @@ public enum ErrorCode {
     INVALID_PRODUCT_TIME(HttpStatus.BAD_REQUEST, "PRODUCT-002", "숙박은 입실·퇴실 시각, 대실은 이용 시간과 운영 시간이 필요합니다"),
     INVALID_OPERATING_HOURS(HttpStatus.BAD_REQUEST, "PRODUCT-003", "이용 시간은 운영 시간 안에 들어가야 합니다"),
     PRODUCT_NOT_ON_SALE(HttpStatus.BAD_REQUEST, "PRODUCT-004", "해당 상품은 판매하지 않습니다"),
+    PRODUCT_HAS_RESERVATION(HttpStatus.CONFLICT, "PRODUCT-005", "예약이 존재하는 상품은 삭제할 수 없습니다"),
     RESERVATION_NOT_FOUND(HttpStatus.NOT_FOUND, "RESERVATION-001", "예약을 찾을 수 없습니다"),
     RESERVATION_TIME_REQUIRED(HttpStatus.BAD_REQUEST, "RESERVATION-002", "숙박은 숙박 일수, 대실은 대실 시각이 필요합니다"),
     PAST_RESERVATION_TIME(HttpStatus.BAD_REQUEST, "RESERVATION-003", "지난 시간은 예약할 수 없습니다"),

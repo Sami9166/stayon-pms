@@ -46,6 +46,12 @@ public class RoomTypeRepository {
                 .optional();
     }
 
+    public List<Long> findAllIds(){
+        return jdbcClient.sql("SELECT id FROM room_type")
+                .query(Long.class)
+                .list();
+    }
+
     public int deleteById(Long id) {
         return jdbcClient.sql("DELETE FROM room_type WHERE id = :id")
                 .param("id", id)

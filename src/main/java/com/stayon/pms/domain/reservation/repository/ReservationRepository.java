@@ -8,6 +8,8 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -46,6 +48,22 @@ public class ReservationRepository {
                 .optional();
     }
 
+    public List<Long> findExpiredHoldIds(LocalDateTime now){
+        return jdbcClient.sql("SELECT id FROM reservation " +
+                "WHERE status = :hold AND hold_expires_at < :now")
+                .param("hold", ReservationStatus.HOLD.name())
+                .param("now", now)
+                .query(Long.class)
+                .list();
+    }
+
+    public boolean existsByProductId(Long productId){
+        return jdbcClient.sql("SELECT EXISTS (SELECT 1 FROM reservation WHERE product_id = :productId)")
+                .param("productId", productId)
+                .query(Boolean.class)
+                .single();
+    }
+
     public int updateStatus(Long id, ReservationStatus from, ReservationStatus to){
         return jdbcClient.sql("UPDATE reservation " +
                 "SET status = :to " +
@@ -55,6 +73,5 @@ public class ReservationRepository {
                 .param("to", to.name())
                 .update();
     }
-
 
 }

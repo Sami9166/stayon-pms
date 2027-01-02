@@ -1,6 +1,10 @@
 spring:
   application:
     name: stayon-pms
+  task:
+    scheduling:
+      pool:
+        size: 2
 
   datasource:
     url: jdbc:mysql://localhost:3306/stayon_pms?rewriteBatchedStatements=true

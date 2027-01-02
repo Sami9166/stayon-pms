@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -19,6 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SlotService {
     private static final int SLOT_DAYS = 90;
+    private static final int RETENTION_DAYS = 90;
 
     private final SlotRepository slotRepository;
     private final ProductRepository productRepository;
@@ -50,7 +52,6 @@ public class SlotService {
                 .toList();
     }
 
-
     public List<SlotResponse> findByProductId(Long productId, LocalDateTime from, LocalDateTime to){
         /*
         OTA 사용자용. 상품 당 예약 가능한 방이 몇 개 남았는지 알려줍니다.
@@ -65,6 +66,27 @@ public class SlotService {
         return slotRepository.findSlots(productInfo.roomTypeId(), from, to).stream()
                 .map((slot) -> SlotResponse.from(slot, productInfo.getLimit()))
                 .toList();
+    }
+
+    @Transactional
+    public void extend(Long roomTypeId, LocalDate today){
+        LocalDateTime todayStart = today.atStartOfDay();
+        LocalDateTime end = todayStart.plusDays(SLOT_DAYS);
+
+        LocalDateTime start = slotRepository.findLastSlotStart(roomTypeId)
+                .map((slotStart) -> slotStart.plusMinutes(SlotRepository.SLOT_MINUTES))
+                .orElse(todayStart);
+
+        if (start.isBefore(end)){
+            slotRepository.createSlots(roomTypeId, start, end);
+        }
+    }
+
+    @Transactional
+    public int deleteOld(Long roomTypeId, LocalDate today){
+        LocalDateTime before = today.atStartOfDay().minusDays(RETENTION_DAYS);
+
+        return slotRepository.deleteBefore(roomTypeId, before);
     }
 
     @Transactional

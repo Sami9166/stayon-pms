@@ -174,6 +174,7 @@ public class ReservationService {
 
     }
 
+    @Transactional
     public void confirm(Long id){
         Reservation reservation = reservationRepository.findById(id)
                 .orElseThrow(() -> new CustomException(ErrorCode.RESERVATION_NOT_FOUND));

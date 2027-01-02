@@ -38,5 +38,11 @@ public class ProductController {
     public void updateProduct(@PathVariable("id") Long id, @Valid @RequestBody ProductUpdateRequest request){
         productService.update(id, request);
     }
+
+    @DeleteMapping("/products/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProduct(@PathVariable("id") Long id){
+        productService.delete(id);
+    }
 }
 

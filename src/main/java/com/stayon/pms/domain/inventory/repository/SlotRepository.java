@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
@@ -35,6 +36,24 @@ public class SlotRepository {
                 .param("to", to)
                 .query(Slot.class)
                 .list();
+    }
+
+    public Optional<LocalDateTime> findLastSlotStart(Long roomTypeId){
+        return jdbcClient.sql("SELECT slot_start FROM inventory_slot " +
+                "WHERE room_type_id = :roomTypeId " +
+                "ORDER BY slot_start DESC " +
+                "LIMIT 1")
+                .param("roomTypeId", roomTypeId)
+                .query(LocalDateTime.class)
+                .optional();
+    }
+
+    public int deleteBefore(Long roomTypeId, LocalDateTime before){
+        return jdbcClient.sql("DELETE FROM inventory_slot " +
+                "WHERE room_type_id = :roomTypeId AND slot_start < :before")
+                .param("roomTypeId", roomTypeId)
+                .param("before", before)
+                .update();
     }
 
     public int increase(Long roomTypeId, LocalDateTime from, LocalDateTime to, int quantity, int limit){
